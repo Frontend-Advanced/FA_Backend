@@ -23,39 +23,46 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This repository contains the **backend server** built with [NestJS](https://nestjs.com/) and [Prisma](https://www.prisma.io/), using PostgreSQL as the database and Docker for containerization.
 
-## Project setup
+## 🚀 Features
 
-```bash
-$ npm install
+- 🧱 Modular NestJS project structure
+- 🐳 Fully Dockerized setup
+- ⚡ Prisma ORM with automated migrations and seeding
+
+---
+
+## 📦 Tech Stack
+
+- **NestJS** – Scalable Node.js framework
+- **Prisma** – Type-safe database ORM
+- **PostgreSQL** – Relational database
+- **Docker** – Containerized development
+
+---
+
+## 🔧 Getting Started
+
+### 🧪 Environment Variables
+
+Create a `.env` file with the following content:
+
+```env
+DATABASE_URL="postgresql://dev:devpass@db:5432/fa_advanced_db"
 ```
 
-## Compile and run the project
+### Build & run with Docker
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+$ docker compose up -d --build
 ```
 
-## Run tests
+This will:
+1. start PostgreSQL,
+2. run Prisma migrations & seeding,
+3. launch the NestJS API on http://localhost:3000.
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
 
 ## Deployment
 

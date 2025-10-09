@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaClient, Role } from 'generated/prisma';
+import { PrismaClient, Role } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
