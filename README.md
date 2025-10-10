@@ -28,6 +28,10 @@ This repository contains the **backend server** built with [NestJS](https://nest
 ## 🚀 Features
 
 - 🧱 Modular NestJS project structure
+- 🔐 JWT Authentication using Passport.js
+- 🧾 Invoice API (GET all, GET by ID)
+- 🛡️ Protected routes via `JwtAuthGuard`
+- ✅ Zod-based validation for login
 - 🐳 Fully Dockerized setup
 - ⚡ Prisma ORM with automated migrations and seeding
 
@@ -39,6 +43,8 @@ This repository contains the **backend server** built with [NestJS](https://nest
 - **Prisma** – Type-safe database ORM
 - **PostgreSQL** – Relational database
 - **Docker** – Containerized development
+- **Zod** – Schema validation
+- **JWT** – Stateless authentication
 
 ---
 
@@ -50,6 +56,8 @@ Create a `.env` file with the following content:
 
 ```env
 DATABASE_URL="postgresql://dev:devpass@db:5432/fa_advanced_db"
+JWT_SECRET="your-secret"
+JWT_EXPIRES="1h"
 ```
 
 ### Build & run with Docker
@@ -62,6 +70,49 @@ This will:
 1. start PostgreSQL,
 2. run Prisma migrations & seeding,
 3. launch the NestJS API on http://localhost:3000.
+
+
+### 🔐 Authentication
+
+Register:
+POST /auth/register
+Content-Type: application/json
+
+### Req Body:
+```json 
+{
+  "email": "john.doe@example.com",
+  "password": "supersecret",
+  "name": "John Doe",
+  "role": "user"
+}
+```
+
+### Response:
+```json 
+{ "access_token": "JWT_TOKEN" }
+```
+
+
+Login:
+POST /auth/login
+Content-Type: application/json
+
+### Req Body:
+```json 
+{ 
+  "email": "admin@company.com", 
+  "password": "securepassword" 
+} 
+```
+
+### Response:
+```json 
+{ "access_token": "JWT_TOKEN" }
+```
+
+### Use this in requests:
+Authorization: Bearer <token>
 
 
 ## Deployment
