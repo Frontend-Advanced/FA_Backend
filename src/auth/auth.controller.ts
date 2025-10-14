@@ -1,35 +1,26 @@
-import { BadRequestException, Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto, LoginSchema, RegisterDto, RegisterSchema } from './dto';
+import { LoginDto, RegisterDto } from './dto';
+import { ApiBody } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
+  @ApiBody({ type: LoginDto })
   async login(@Body() body: LoginDto) {
-    const parsed = LoginSchema.safeParse(body);
-
-    if (!parsed.success) {
-      throw new BadRequestException(parsed.error);
-    }
-    
-    return this.authService.login(parsed.data.email, parsed.data.password);
+    return this.authService.login(body.email, body.password);
   }
 
   @Post('register')
+  @ApiBody({ type: RegisterDto })
   async register(@Body() body: RegisterDto) {
-    const parsed = RegisterSchema.safeParse(body);
-
-    if (!parsed.success) {
-      throw new BadRequestException(parsed.error);
-    }
-
     return this.authService.register(
-      parsed.data.email,
-      parsed.data.password,
-      parsed.data.name,
-      parsed.data.role
+      body.email,
+      body.password,
+      body.name,
+      body.role
     );
   }
 }

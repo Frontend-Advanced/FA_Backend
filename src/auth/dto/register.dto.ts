@@ -1,10 +1,28 @@
-import { z } from 'zod';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsString, MinLength, IsEnum } from 'class-validator';
 
-export const RegisterSchema = z.object({
-  email: z.email(),
-  password: z.string().min(6),
-  name: z.string().min(3),
-  role: z.enum(['user', 'admin']).transform(val => val === 'user' ? 'User' : 'Admin')
-});
+export enum Role {
+  User = 'User',
+  Admin = 'Admin',
+}
 
-export type RegisterDto = z.infer<typeof RegisterSchema>;
+export class RegisterDto {
+  @ApiProperty({ example: 'john@example.com' })
+  @IsEmail()
+  email: string;
+
+  @ApiProperty({ example: 'strongpassword' })
+  @IsString()
+  @MinLength(6)
+  password: string;
+
+  @ApiProperty({ example: 'John Doe' })
+  @IsString()
+  @MinLength(3)
+  name: string;
+
+  @ApiProperty({ enum: Role, example: Role.User })
+  @IsEnum(Role)
+  role: Role;
+}
+
