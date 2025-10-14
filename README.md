@@ -72,6 +72,10 @@ This will:
 3. launch the NestJS API on http://localhost:3000.
 
 
+### 📄 Swagger
+[![Swagger](https://img.shields.io/badge/Swagger-API-blue?logo=swagger&logoColor=white)](http://localhost:3000/api-docs)
+
+
 ### 🔐 Authentication
 
 Register:

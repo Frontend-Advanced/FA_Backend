@@ -1,8 +1,13 @@
-import { z } from 'zod';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, MinLength } from 'class-validator';
 
-export const LoginSchema = z.object({
-  email: z.email(),
-  password: z.string().min(6),
-});
+export class LoginDto {
+  @ApiProperty()
+  @IsString()
+  email: string;
 
-export type LoginDto = z.infer<typeof LoginSchema>;
+  @ApiProperty()
+  @IsString()
+  @MinLength(6)
+  password: string;
+}
